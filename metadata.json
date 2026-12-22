@@ -1,0 +1,6 @@
+{
+  "name": "SunDit Studio",
+  "description": "Professional mobile graphic design and photo editing studio with multi-layer canvas, masks, typography, adjustments, filters, and native .sundit projects.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
