@@ -1,0 +1,47 @@
+name: Build and publish universal APK
+
+on:
+  push:
+    tags:
+      - "SunDit-universal-v1.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Create debug signing key
+        run: >-
+          keytool -genkeypair -v -keystore debug.keystore -storepass android
+          -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048
+          -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+
+      - name: Build APK
+        run: ./gradlew --no-daemon assembleDebug
+
+      - name: Name APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk SunDit-universal-v1.0.0.apk
+
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: SunDit-universal-v1.0.0
+          body: |
+            Universal APK built from the tagged source.
+
+            This APK is debug-signed for direct testing. A release-signing keystore was not configured.
+          files: SunDit-universal-v1.0.0.apk
