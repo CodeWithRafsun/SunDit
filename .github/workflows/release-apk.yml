@@ -23,7 +23,7 @@ jobs:
           java-version: "17"
 
       - name: Install Android SDK packages
-        run: sdkmanager --install "platforms;android-36" "build-tools;36.0.0"
+        run: "$ANDROID_HOME/cmdline-tools/16.0/bin/sdkmanager" --install "platforms;android-36" "build-tools;36.0.0"
 
       - name: Create debug signing key
         run: >-
